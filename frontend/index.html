@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Serverless Voting System</title>
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <div class="app-container">
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <span id="toast-icon" class="material-icons-round">info</span>
+            <span id="toast-message">Notification message</span>
+        </div>
+
+        <!-- AUTHENTICATION CARD -->
+        <div id="auth-view" class="view-card">
+            <div class="brand">
+                <span class="material-icons-round brand-icon">verified_user</span>
+                <h1>SecureVote</h1>
+                <p>Decentralized Serverless Election Portal</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form-container">
+                <h2 class="form-title">Welcome Back</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">person</span>
+                        <input type="text" id="login-username" placeholder="Username" required autocomplete="username">
+                    </div>
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">lock</span>
+                        <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Sign In</span>
+                        <span class="material-icons-round">login</span>
+                    </button>
+                </form>
+                <div class="auth-toggle">
+                    Don't have an account? <a href="#" id="show-register-btn">Create one</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form-container" class="hidden">
+                <h2 class="form-title">Create Account</h2>
+                <form id="register-form">
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">person</span>
+                        <input type="text" id="register-username" placeholder="Choose Username" required autocomplete="username">
+                    </div>
+                    <div class="input-group">
+                        <span class="material-icons-round input-icon">lock</span>
+                        <input type="password" id="register-password" placeholder="Choose Password" required autocomplete="new-password">
+                    </div>
+                    <div class="role-selector">
+                        <p class="selector-label">Account Role</p>
+                        <div class="role-options">
+                            <label class="role-option">
+                                <input type="radio" name="register-role" value="voter" checked>
+                                <span class="role-box">
+                                    <span class="material-icons-round">how_to_vote</span>
+                                    Voter
+                                </span>
+                            </label>
+                            <label class="role-option">
+                                <input type="radio" name="register-role" value="admin">
+                                <span class="role-box">
+                                    <span class="material-icons-round">admin_panel_settings</span>
+                                    Admin
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Sign Up</span>
+                        <span class="material-icons-round">person_add</span>
+                    </button>
+                </form>
+                <div class="auth-toggle">
+                    Already have an account? <a href="#" id="show-login-btn">Sign In</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD -->
+        <div id="dashboard-view" class="view-card dashboard hidden">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="user-profile">
+                    <span class="material-icons-round avatar">account_circle</span>
+                    <div>
+                        <h3 id="user-display-name">Username</h3>
+                        <span id="user-role-badge" class="badge">Voter</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="refresh-btn" class="btn btn-icon" title="Refresh Elections">
+                        <span class="material-icons-round">refresh</span>
+                    </button>
+                    <button id="logout-btn" class="btn btn-danger">
+                        <span>Sign Out</span>
+                        <span class="material-icons-round">logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Admin Controls -->
+            <section id="admin-panel" class="admin-panel hidden">
+                <div class="section-title">
+                    <span class="material-icons-round">add_circle_outline</span>
+                    <h2>Create New Election</h2>
+                </div>
+                <form id="create-election-form" class="admin-form">
+                    <div class="form-grid">
+                        <div class="form-inputs">
+                            <div class="input-group">
+                                <span class="material-icons-round input-icon">title</span>
+                                <input type="text" id="election-title" placeholder="Election Title" required>
+                            </div>
+                            <div class="input-group">
+                                <span class="material-icons-round input-icon">description</span>
+                                <input type="text" id="election-description" placeholder="Description (Optional)">
+                            </div>
+                        </div>
+                        <div class="form-candidates">
+                            <div class="candidates-header">
+                                <h3>Candidates</h3>
+                                <button type="button" id="add-candidate-btn" class="btn btn-small">
+                                    <span class="material-icons-round">add</span> Add
+                                </button>
+                            </div>
+                            <div id="candidates-inputs-list" class="candidates-list">
+                                <div class="candidate-input-row">
+                                    <span class="material-icons-round">person</span>
+                                    <input type="text" class="candidate-name-input" placeholder="Candidate Name 1" required>
+                                </div>
+                                <div class="candidate-input-row">
+                                    <span class="material-icons-round">person</span>
+                                    <input type="text" class="candidate-name-input" placeholder="Candidate Name 2" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block margin-top">
+                        <span>Deploy Election to Blockchain/Cloud</span>
+                        <span class="material-icons-round">rocket_launch</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Elections Feed -->
+            <section class="elections-feed">
+                <div class="section-title">
+                    <span class="material-icons-round">ballot</span>
+                    <h2>Active Elections</h2>
+                </div>
+                <div id="elections-list" class="elections-grid">
+                    <!-- Elections cards will be injected dynamically -->
+                    <div class="empty-state">
+                        <span class="material-icons-round">hourglass_empty</span>
+                        <p>No active elections found. Refresh or create one.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- RESULTS MODAL -->
+    <div id="results-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="badge badge-success">Election Results</span>
+                    <h2 id="modal-election-title">Election Title</h2>
+                </div>
+                <button id="close-modal-btn" class="btn btn-icon">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-election-description" class="modal-desc">Election description details...</p>
+                <div id="results-bars-container" class="results-bars">
+                    <!-- Result bars injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOTING DIALOG MODAL -->
+    <div id="vote-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="badge">Cast Ballot</span>
+                    <h2 id="vote-election-title">Election Title</h2>
+                </div>
+                <button id="close-vote-modal-btn" class="btn btn-icon">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Please select your candidate carefully. You can only vote once, and your choice is cryptographically secured.</p>
+                <form id="cast-vote-form">
+                    <input type="hidden" id="vote-election-id">
+                    <div id="vote-candidates-options" class="vote-candidates-grid">
+                        <!-- Candidate radio options injected here -->
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block margin-top">
+                        <span>Confirm and Cast Ballot</span>
+                        <span class="material-icons-round">send</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Terraform temporary & state files
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Python runtime artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Packaged lambda code
+lambda/*.zip
+
+# Frontend generated configuration
+frontend/config.js
+
+# Local environment settings
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
